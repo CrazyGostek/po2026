@@ -3,26 +3,45 @@ package agh.po.symulator;
 import java.math.BigDecimal;
 
 public class Gearbox extends Component {
-    public Gearbox(String name, String model, String manufacturer, int weight, BigDecimal price, int currentGear, int gearsAmount, int currentTransmission, Clutch clutch) {
+    public Gearbox(String name, String model, String manufacturer, int weight, float price, int currentGear, int gearsAmount, Clutch clutch) {
         super(name, model, manufacturer, weight, price);
         this.currentGear = currentGear;
         this.gearsAmount = gearsAmount;
-        this.currentTransmission = currentTransmission;
+        this.currentTransmission = 0;
         this.clutch = clutch;
         weight += clutch.getWeight();
     }
 
-    private int currentGear, gearsAmount, currentTransmission;
+    private int currentGear, gearsAmount;
+    private double currentTransmission;
+    private double[] transmissionRates = {0, 3.82, 2.11, 1.35, 0.97, 0.78, 0.65};
+
     Clutch clutch;
 
     void gearUp() {
-        if (currentGear < 5)
+        try {
+            if (clutch.getClutchesState())
+                throw new Exception("Nie można zmienić biegu bez podniesionego sprzęgła!");
+            if (currentGear == gearsAmount)
+                throw new Exception("Nie można juz wyżej zmienić biegu!");
             ++this.currentGear;
+            this.currentTransmission = transmissionRates[currentGear];
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     void gearDown() {
-        if (currentGear > 0)
+        try {
+            if (clutch.getClutchesState())
+                throw new Exception("Nie można zmienić biegu bez podniesionego sprzęgła!");
+            if (currentGear == 0)
+                throw new Exception("Nie można juz niżej zmienić biegu!");
             --this.currentGear;
+            this.currentTransmission = transmissionRates[currentGear];
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     void setNeutral() {
@@ -33,7 +52,7 @@ public class Gearbox extends Component {
         return this.currentGear;
     }
 
-    public int getCurrentTransmission() {
+    public double getCurrentTransmission() {
         return this.currentTransmission;
     }
 }

@@ -8,14 +8,20 @@ public class Position {
         this.y = y;
     }
 
-    public Position() {
-        this.x = 0;
-        this.y = 0;
-    }
-
     void setPosition(double x, double y) {
         this.x = x;
         this.y = y;
+    }
+
+    void move(double dt, double speed, Position position) {
+        while (true) {
+            double distance = Math.sqrt(Math.pow(position.x - this.x, 2) + Math.pow(position.y - this.y, 2));
+            double dx = speed * dt * (position.x - this.x) / distance;
+            x += dx;
+            double dy = speed * dt * (position.y - this.y) / distance;
+            y += dy;
+            System.out.println(String.format("X: %s, Y: %s", dx, dy));
+        }
     }
 
     String getPosition() {

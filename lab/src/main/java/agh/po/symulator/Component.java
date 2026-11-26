@@ -3,7 +3,7 @@ package agh.po.symulator;
 import java.math.BigDecimal;
 
 public abstract class Component {
-    public Component(String name, String model, String manufacturer, int weight, BigDecimal price) {
+    public Component(String name, String model, String manufacturer, int weight, float price) {
         this.name = name;
         this.model = model;
         this.manufacturer = manufacturer;
@@ -13,7 +13,7 @@ public abstract class Component {
 
     protected String name, model, manufacturer;
     protected int weight;
-    protected BigDecimal price;
+    protected float price;
 
     public String getName() {
         return name;
@@ -31,7 +31,7 @@ public abstract class Component {
         return weight;
     }
 
-    public BigDecimal getPrice() {
+    public float getPrice() {
         return price;
     }
 }

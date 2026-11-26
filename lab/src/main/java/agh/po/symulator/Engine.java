@@ -1,6 +1,12 @@
 package agh.po.symulator;
 
 public class Engine extends Component {
+    public Engine(String name, String model, String manufacturer, int weight, float price, int maxRpm, int minRpm) {
+        super(name, model, manufacturer, weight, price);
+        this.maxRpm = maxRpm;
+        this.minRpm = minRpm;
+    }
+
     private int maxRpm, minRpm, rpm;
 
     void runEngine() {
@@ -12,13 +18,27 @@ public class Engine extends Component {
     }
 
     void increaseRpm(int rpm) {
-        if (this.rpm + rpm <= maxRpm)
+        try {
+            if (this.rpm + rpm >= maxRpm){
+                this.rpm = maxRpm;
+                throw new Exception("Nie można bardziej podnieść obrotów!");
+            }
             this.rpm += rpm;
+        } catch (Exception e) {
+            System.out.print(e.getMessage());
+        }
     }
 
     void lowerRpm(int rpm) {
-        if (this.rpm - rpm >= minRpm)
+        try {
+            if (this.rpm - rpm <= minRpm) {
+                this.rpm = minRpm;
+                throw new Exception("Nie można bardziej obniżyc obrotów!");
+            }
             this.rpm -= rpm;
+        } catch (Exception e) {
+            System.out.print(e.getMessage());
+        }
     }
 
     public int getRpm() {
