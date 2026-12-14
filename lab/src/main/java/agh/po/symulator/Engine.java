@@ -9,15 +9,15 @@ public class Engine extends Component {
 
     private int maxRpm, minRpm, rpm;
 
-    void runEngine() {
+    public void runEngine() {
         this.rpm = 900;
     }
 
-    void stopEngine() {
+    public void stopEngine() {
         this.rpm = 0;
     }
 
-    void increaseRpm(int rpm) {
+    public void increaseRpm(int rpm) {
         try {
             if (this.rpm + rpm >= maxRpm){
                 this.rpm = maxRpm;
@@ -29,7 +29,7 @@ public class Engine extends Component {
         }
     }
 
-    void lowerRpm(int rpm) {
+    public void lowerRpm(int rpm) {
         try {
             if (this.rpm - rpm <= minRpm) {
                 this.rpm = minRpm;

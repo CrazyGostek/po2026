@@ -16,9 +16,9 @@ public class Gearbox extends Component {
     private double currentTransmission;
     private double[] transmissionRates = {0, 3.82, 2.11, 1.35, 0.97, 0.78, 0.65};
 
-    Clutch clutch;
+    public Clutch clutch;
 
-    void gearUp() {
+    public void gearUp() {
         try {
             if (clutch.getClutchesState())
                 throw new Exception("Nie można zmienić biegu bez podniesionego sprzęgła!");
@@ -31,7 +31,7 @@ public class Gearbox extends Component {
         }
     }
 
-    void gearDown() {
+    public void gearDown() {
         try {
             if (clutch.getClutchesState())
                 throw new Exception("Nie można zmienić biegu bez podniesionego sprzęgła!");
@@ -44,7 +44,7 @@ public class Gearbox extends Component {
         }
     }
 
-    void setNeutral() {
+    public void setNeutral() {
         this.currentGear = 0;
     }
 

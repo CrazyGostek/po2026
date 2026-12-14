@@ -1,11 +1,12 @@
 package agh.po.symulator;
 
 public class Car {
-    public Car(boolean ignitionState, String regNumber, int maxSpeed, String model, int weight, Position position, Engine engine, Gearbox gearbox) {
+    public Car(boolean ignitionState, String regNumber, int maxSpeed, String manufacturer, String model, int weight, Position position, Engine engine, Gearbox gearbox) {
         this.ignitionState = ignitionState;
         this.regNumber = regNumber;
         this.maxSpeed = maxSpeed;
         this.model = model;
+        this.manufacturer = manufacturer;
         this.weight = weight;
         this.position = position;
         this.engine = engine;
@@ -14,7 +15,7 @@ public class Car {
 
     boolean ignitionState;
     int maxSpeed;
-    String model, regNumber;
+    String model, regNumber, manufacturer;
     int weight;
     Position position;
     Engine engine;
@@ -24,16 +25,16 @@ public class Car {
         return String.format("RPM: %s, Obecny bieg: %s, Stan sprzęgła: %s", engine.getRpm(), gearbox.getCurrentGear(), gearbox.clutch.getClutchesState() ? "Wciśnięte" : "Zwolnione");
     }
 
-    void startCar() {
+    public void startCar() {
         engine.runEngine();
     }
 
-    void stopCar() {
+    public void stopCar() {
         engine.stopEngine();
         gearbox.setNeutral();
     }
 
-    void goTo(double x, double y) {
+    public void goTo(double x, double y) {
         position.move(0.5, getCurrentSpeed(), new Position(x, y));
     }
 
@@ -43,5 +44,45 @@ public class Car {
 
     public double getCurrentSpeed() {
         return engine.getRpm() * gearbox.getCurrentTransmission() * 0.1;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public String getRegNumber() {
+        return regNumber;
+    }
+
+    public int getMaxSpeed() {
+        return maxSpeed;
+    }
+
+    public Engine getEngine() {
+        return engine;
+    }
+
+    public Gearbox getGearbox() {
+        return gearbox;
+    }
+
+    public Position getPosition() {
+        return position;
+    }
+
+    public String getManufacturer() {
+        return manufacturer;
+    }
+
+    public void setWeight(int weight) {
+        this.weight = weight;
+    }
+
+    public void setRegNumber(String regNumber) {
+        this.regNumber = regNumber;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
     }
 }

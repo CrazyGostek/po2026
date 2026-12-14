@@ -8,15 +8,15 @@ public class Clutch extends Component {
 
     private boolean clutchesState;
 
-    void engageClutch() {
+    public void engageClutch() {
         this.clutchesState = true;
     }
 
-    void disengageClutch() {
+    public void disengageClutch() {
         this.clutchesState = false;
     }
 
-    boolean getClutchesState(){
+    public boolean getClutchesState(){
         return this.clutchesState;
     }
 }
