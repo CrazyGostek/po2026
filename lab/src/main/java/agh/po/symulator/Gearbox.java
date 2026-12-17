@@ -12,6 +12,24 @@ public class Gearbox extends Component {
         weight += clutch.getWeight();
     }
 
+    public class ClutchNotPressedException extends RuntimeException {
+        public ClutchNotPressedException(String message) {
+            super(message);
+        }
+    }
+
+    public class MaxGearReachedException extends RuntimeException {
+        public MaxGearReachedException(String message) {
+            super(message);
+        }
+    }
+
+    public class MinGearReachedException extends RuntimeException {
+        public MinGearReachedException(String message) {
+            super(message);
+        }
+    }
+
     private int currentGear, gearsAmount;
     private double currentTransmission;
     private double[] transmissionRates = {0, 3.82, 2.11, 1.35, 0.97, 0.78, 0.65};
@@ -21,9 +39,9 @@ public class Gearbox extends Component {
     public void gearUp() {
         try {
             if (clutch.getClutchesState())
-                throw new Exception("Nie można zmienić biegu bez podniesionego sprzęgła!");
+                throw new ClutchNotPressedException("Nie można zmienić biegu bez podniesionego sprzęgła!");
             if (currentGear == gearsAmount)
-                throw new Exception("Nie można juz wyżej zmienić biegu!");
+                throw new MaxGearReachedException("Nie można juz wyżej zmienić biegu!");
             ++this.currentGear;
             this.currentTransmission = transmissionRates[currentGear];
         } catch (Exception e) {
@@ -34,9 +52,9 @@ public class Gearbox extends Component {
     public void gearDown() {
         try {
             if (clutch.getClutchesState())
-                throw new Exception("Nie można zmienić biegu bez podniesionego sprzęgła!");
+                throw new ClutchNotPressedException("Nie można zmienić biegu bez podniesionego sprzęgła!");
             if (currentGear == 0)
-                throw new Exception("Nie można juz niżej zmienić biegu!");
+                throw new MinGearReachedException("Nie można juz niżej zmienić biegu!");
             --this.currentGear;
             this.currentTransmission = transmissionRates[currentGear];
         } catch (Exception e) {

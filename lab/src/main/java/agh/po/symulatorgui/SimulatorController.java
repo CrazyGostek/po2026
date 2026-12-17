@@ -1,16 +1,22 @@
 package agh.po.symulatorgui;
 
 import agh.po.symulator.*;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
-import javafx.scene.text.Text;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
-import javax.lang.model.element.Element;
-import java.util.ArrayList;
+import java.io.IOException;
 import java.util.List;
 
 public class SimulatorController {
@@ -25,6 +31,8 @@ public class SimulatorController {
     private TextField weightTextField;
     @FXML
     private TextField speedTextField;
+    @FXML
+    private TextField positionTextField;
 
     @FXML
     private TextField gearCurrentTextField;
@@ -90,10 +98,18 @@ public class SimulatorController {
     }
 
     private void onFocusOut(TextField field, Runnable updateAction) {
+        String[] previousValue = {field.getText()};
         field.focusedProperty().addListener((obs, wasFocused, isNowFocused) -> {
-            if (!isNowFocused && activeCar != null) {
-                updateAction.run();
-                refresh();
+            if (isNowFocused)
+                previousValue[0] = field.getText();
+            try {
+                if (!isNowFocused && activeCar != null) {
+                    updateAction.run();
+                    refresh();
+                }
+            } catch (Exception exception) {
+                showAlert("Wpisano wartość tekstową w polu liczbowym lub pole jest puste!");
+                field.setText(previousValue[0]);
             }
         });
     }
@@ -122,9 +138,15 @@ public class SimulatorController {
             int index = carComboBox.getSelectionModel().getSelectedIndex();
             carComboBox.getItems().set(index, activeCar);
             carComboBox.getSelectionModel().select(index);
+
         });
+
         onFocusOut(registrationTextField, () -> activeCar.setRegNumber(registrationTextField.getText()));
         onFocusOut(weightTextField, () -> activeCar.setWeight(Integer.parseInt(weightTextField.getText().trim())));
+        onFocusOut(positionTextField, () -> {
+            String[] coordinates = positionTextField.getText().split(",");
+            activeCar.getPosition().setPosition(Double.parseDouble(coordinates[0].trim()), Double.parseDouble(coordinates[1].trim()));
+        });
 
         onFocusOut(gearNameTextField, () -> activeCar.getGearbox().setName(gearNameTextField.getText()));
         onFocusOut(gearPriceTextField, () -> activeCar.getGearbox().setPrice(Float.parseFloat(gearPriceTextField.getText().trim())));
@@ -198,6 +220,14 @@ public class SimulatorController {
         carImageView.setLayoutY(activeCar.getPosition().getY());
     }
 
+    static public void showAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Błąd");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
     @FXML
     private void onStartButton() {
         if (activeCar == null) return;
@@ -215,28 +245,44 @@ public class SimulatorController {
     @FXML
     private void onGearUpButton() {
         if (activeCar == null) return;
-        activeCar.getGearbox().gearUp();
+        try {
+            activeCar.getGearbox().gearUp();
+        } catch (Exception exception) {
+            showAlert(exception.getMessage());
+        }
         refresh();
     }
 
     @FXML
     private void onGearDownButton() {
         if (activeCar == null) return;
-        activeCar.getGearbox().gearDown();
+        try {
+            activeCar.getGearbox().gearDown();
+        } catch (Exception exception) {
+            showAlert(exception.getMessage());
+        }
         refresh();
     }
 
     @FXML
     private void onGasUpButton() {
         if (activeCar == null) return;
-        activeCar.getEngine().increaseRpm(300);
+        try {
+            activeCar.getEngine().increaseRpm(300);
+        } catch (Exception exception) {
+            showAlert(exception.getMessage());
+        }
         refresh();
     }
 
     @FXML
     private void onGasDownButton() {
         if (activeCar == null) return;
-        activeCar.getEngine().lowerRpm(300);
+        try {
+            activeCar.getEngine().lowerRpm(300);
+        } catch (Exception exception) {
+            showAlert(exception.getMessage());
+        }
         refresh();
     }
 
@@ -261,21 +307,23 @@ public class SimulatorController {
     }
 
     @FXML
-    private void onAddCarButton() {
-        clearFields();
-        carComboBox.getSelectionModel().select(activeCar);
+    private void onAddCarButton() throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("add-new-car-view.fxml"));
+        Stage dialogStage = new Stage();
+        dialogStage.setTitle("Dodaj nowe auto");
+        dialogStage.initModality(Modality.APPLICATION_MODAL);
+        dialogStage.setScene(new Scene(loader.load()));
+        dialogStage.showAndWait();
 
-        Position startPosition = new Position(0, 0);
-        Engine engine = new Engine("", "", "", 0, 0, 6000, 600);
-        Clutch clutch = new Clutch("", "", "", 0, 0, false);
-        Gearbox gearbox = new Gearbox("", "", "", 0, 0, 0, 6, clutch);
-
-        Car newCar = new Car(false, "", 200, "", "", 0, startPosition, engine, gearbox);
-
-        carComboBox.getItems().add(newCar);
-        carComboBox.getSelectionModel().select(newCar);
-        activeCar = newCar;
-        refresh();
+        AddNewCarController controller = loader.getController();
+        Car newCar = controller.getCreatedCar();
+        if (newCar != null) {
+            clearFields();
+            carComboBox.getItems().add(newCar);
+            carComboBox.getSelectionModel().select(newCar);
+            activeCar = newCar;
+            refresh();
+        }
     }
 
     @FXML
@@ -284,5 +332,10 @@ public class SimulatorController {
         carComboBox.getItems().remove(activeCar);
         activeCar = carComboBox.getSelectionModel().getSelectedItem();
         refresh();
+    }
+
+    @FXML
+    private void onGoToButton() {
+        activeCar.getPosition().move(1, activeCar.getCurrentSpeed(), activeCar.getPosition());
     }
 }

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="5"
+      fx:controller="agh.po.symulatorgui.AddNewCarController"
+      xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets top="5" right="5" bottom="8" left="5" />
+    </padding>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+        <VBox spacing="5">
+            <TitledPane collapsible="false" text="Samochód">
+                <GridPane hgap="5" vgap="5">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="75" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+
+                    <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="carModelTextField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Producent:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="carManufacturerTextField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Nr rej.:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="carRegistrationTextField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="Waga:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <TextField fx:id="carWeightTextField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                    <Label text="Prędkość:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <TextField fx:id="carMaxSpeedTextField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                </GridPane>
+            </TitledPane>
+
+            <TitledPane collapsible="false" text="Skrzynia Biegów">
+                <GridPane hgap="5" vgap="5">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="75" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+
+                    <Label text="Nazwa:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="gearNameTextField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="gearModelTextField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Producent:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="gearManufacturerTextField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="Cena:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <TextField fx:id="gearPriceTextField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                    <Label text="Waga:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <TextField fx:id="gearWeightTextField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                </GridPane>
+            </TitledPane>
+
+            <TitledPane collapsible="false" text="Silnik">
+                <GridPane hgap="5" vgap="5">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="75" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+
+                    <Label text="Nazwa:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="engineNameTextField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="engineModelTextField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Producent:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="engineManufacturerTextField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="Cena:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <TextField fx:id="enginePriceTextField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                    <Label text="Waga:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <TextField fx:id="engineWeightTextField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                </GridPane>
+            </TitledPane>
+
+            <TitledPane collapsible="false" text="Sprzęgło">
+                <GridPane hgap="5" vgap="5">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="75" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+
+                    <Label text="Nazwa:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="clutchNameTextField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="clutchModelTextField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Producent:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="clutchManufacturerTextField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="Cena:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <TextField fx:id="clutchPriceTextField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                    <Label text="Waga:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <TextField fx:id="clutchWeightTextField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                </GridPane>
+            </TitledPane>
+        </VBox>
+    </ScrollPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="5">
+        <Button onAction="#onCreateButton" text="Dodaj" />
+        <Button onAction="#onCancelButton" text="Anuluj" />
+    </HBox>
+</VBox>

@@ -1,5 +1,9 @@
 package agh.po.symulator;
 
+import agh.po.symulatorgui.CarListener;
+
+import java.util.ArrayList;
+
 public class Car {
     public Car(boolean ignitionState, String regNumber, int maxSpeed, String manufacturer, String model, int weight, Position position, Engine engine, Gearbox gearbox) {
         this.ignitionState = ignitionState;
@@ -84,5 +88,21 @@ public class Car {
 
     public void setModel(String model) {
         this.model = model;
+    }
+
+    private final ArrayList<CarListener> listeners = new ArrayList<>();
+
+    public void addListener(CarListener listener) {
+        listeners.add(listener);
+    }
+
+    public void removeListener(CarListener listener) {
+        listeners.remove(listener);
+    }
+
+    private void notifyListeners() {
+        for (CarListener listener : listeners) {
+            listener.update();
+        }
     }
 }
